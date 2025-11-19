@@ -25,10 +25,10 @@ public:
 	// 게임 실행
 	void Run();
 
-	Player& GetPlayer() { return player; }
-	Inventory& GetInventory() { return inventory; }
-	EnhanceSystem& GetEnhanceSystem() { return EnhanceSystem; }
-	DataManager& GetDataManager() { return dataManager; }
+	Player& GetPlayer() const { return *player; }
+	Inventory& GetInventory() const { return *inventory; }
+	EnhanceSystem& GetEnhanceSystem() const { return *enhanceSystem; }
+	DataManager& GetDataManager() const { return *dataManager; }
 
 private:
 	GameInstance();
@@ -43,10 +43,10 @@ private:
 	// 씬 전환
 	void ChangeScene(SceneType type);
 
-	DataManager dataManager;
-	Player player;
-	Inventory inventory;
-	EnhanceSystem EnhanceSystem;
+	unique_ptr<DataManager> dataManager;
+	unique_ptr<Player> player;
+	unique_ptr<Inventory> inventory;
+	unique_ptr<EnhanceSystem> enhanceSystem;
 
 	// 씬 관리
 	map<SceneType, unique_ptr<SceneBase>> scenes;

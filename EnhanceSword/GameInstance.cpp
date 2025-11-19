@@ -12,8 +12,13 @@ GameInstance::GameInstance() : currentScene(nullptr), isRunning(false)
 
 void GameInstance::Initialize()
 {
+	dataManager = make_unique<DataManager>();
+	player = make_unique<Player>();
+	inventory = make_unique<Inventory>();
+	enhanceSystem = make_unique<EnhanceSystem>();
+
 	// 데이터 초기화
-	dataManager.Initialize();
+	GetDataManager().Initialize();
 	// 씬 생성
 	CreateScenes();
 	// 시작 씬 설정 (타이틀 씬)
@@ -44,11 +49,11 @@ void GameInstance::ChangeScene(SceneType type)
 	// 씬 목록에서 Type에 맞는 씬을 찾아 현재 씬으로 설정
 	if (scenes.count(type))
 	{
-		currentScene = scenes[type].get();
+		currentScene = scenes[ type ].get();
 	}
 	else
 	{
-		cout << "씬을 찾을 수 없음. CreateScenes()에서 등록할 것.\n";
+		// cout << "씬을 찾을 수 없음. CreateScenes()에서 등록할 것.\n";
 		isRunning = false;
 	}
 }
